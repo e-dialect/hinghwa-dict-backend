@@ -38,6 +38,7 @@ from pydub.silence import split_on_silence
 from AudioCompare.main import audio_matcher, Arg
 from .dto.pronunciation_all import pronunciation_all
 from .dto.pronunciation_normal import pronunciation_normal
+from . import city_tts
 from utils.Rewards_action import (
     manage_points_in_pronunciation,
     revert_points_in_pronunciation,
@@ -120,6 +121,21 @@ class SearchPronunciations(View):
 
 @csrf_exempt
 def combinePronunciation(request, ipa):
+    if request.method == "GET" and city_tts.can_preview(request):
+        pronunciation = (
+            Pronunciation.objects.filter(ipa=split(ipa), visibility=True)
+            .order_by("id")
+            .first()
+        )
+        recording = {
+            "contributor": (
+                pronunciation.contributor.username if pronunciation else "null"
+            ),
+            "url": pronunciation.source if pronunciation else "null",
+        }
+        return city_tts.preview(
+            request, "ipa", ipa, result_key="tts", recording=recording
+        )
     try:
         # PN0202 获取ipa发音
         if request.method == "GET":
@@ -203,6 +219,8 @@ def MergeAudio(pinyins, path):
 
 @csrf_exempt
 def combinePronunciationV2(request):
+    if request.method == "GET" and city_tts.can_preview(request):
+        return city_tts.preview_v2(request)
     try:
         # PN0203 获取发音
         if request.method == "GET":

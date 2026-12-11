@@ -319,6 +319,9 @@ REST_FRAMEWORK = {
 # 保存的拼音语料.mp3
 # 分为submit和combine两个文件夹
 SAVED_PINYIN = os.path.join(BASE_DIR, "material", "audio")
+CITY_TTS_INTERNAL_URL = env.str("CITY_TTS_INTERNAL_URL", "")
+CITY_TTS_SHARED_KEY = env.str("CITY_TTS_SHARED_KEY", "")
+CITY_TTS_PLAYBACK_ORIGIN = env.str("CITY_TTS_PLAYBACK_ORIGIN", "")
 TIME_ZONE = "Asia/Shanghai"
 USE_TZ = True
 CACHES = {
