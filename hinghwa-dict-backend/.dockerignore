@@ -4,6 +4,7 @@ db.sqlite3
 
 # Media files
 media/
+material/
 
 # Python cache
 __pycache__/

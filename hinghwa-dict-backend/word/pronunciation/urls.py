@@ -1,5 +1,6 @@
 from django.urls import path
 
+from . import city_tts
 from .views import *
 from .views import (
     SearchPronunciations,
@@ -14,6 +15,7 @@ urlpatterns = [
     path("", csrf_exempt(SearchPronunciations.as_view())),
     path("/<int:id>", csrf_exempt(ManagePronunciation.as_view())),
     path("/combine", combinePronunciationV2),
+    path("/city-audio/<str:ticket>", city_tts.playback, name="city-audio"),
     path("/translate", translatePronunciation),
     path(
         "/<int:id>/visibility", csrf_exempt(ManageApproval.put)

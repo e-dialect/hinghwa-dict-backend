@@ -25,7 +25,7 @@ LABEL org.opencontainers.image.base.name="docker.io/library/python:3.10-slim-boo
 
 RUN sed -i 's@deb.debian.org@repo.huaweicloud.com@g' /etc/apt/sources.list.d/debian.sources && \
     apt-get update && \
-    apt-get install -y --no-install-recommends ffmpeg libgomp1 && \
+    apt-get install -y --no-install-recommends ffmpeg libgomp1 nodejs && \
     rm -rf /var/lib/apt/lists/*
 
 COPY --from=dependencies /opt/venv /opt/venv
@@ -48,6 +48,7 @@ RUN if [ "$PRELOAD_SEMANTIC_MODEL" = "true" ]; then \
 ENV HF_HUB_OFFLINE=1
 
 COPY . .
+RUN node --check word/pronunciation/city_tts_server.cjs
 RUN echo "yes" | python manage.py collectstatic
 
 EXPOSE 8000
